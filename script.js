@@ -1,11 +1,10 @@
 
 /* =====================================
    IHBURD — MAIN JAVASCRIPT
-   8 PRODUCTS / NO DRAG / NO ANIMATION
+   8 PRODUCTS + CART + BACKGROUND EFFECT
 ===================================== */
 
-
-// 1. PRODUCTS
+// PRODUCTS
 
 const products = [
     {
@@ -66,8 +65,7 @@ const products = [
     }
 ];
 
-
-// 2. VARIABLES
+// VARIABLES
 
 let cart = [];
 
@@ -81,54 +79,38 @@ try {
 let currentProduct = null;
 let selectedSize = null;
 
-
-// 3. ELEMENTS
+// ELEMENTS
 
 const modal = document.getElementById("productModal");
-
 const cartOverlay = document.getElementById("cartOverlay");
 
-
-// 4. PRICE FORMAT
+// PRICE FORMAT
 
 function money(price) {
     return Number(price).toLocaleString("mn-MN") + " ₮";
 }
 
-
-// 5. OPEN PRODUCT
+// OPEN PRODUCT
 
 document.querySelectorAll(".floating-product").forEach(item => {
-
     item.addEventListener("click", () => {
-
         const id = Number(item.dataset.id);
-
         const product = products.find(p => p.id === id);
 
         if (!product) return;
 
         currentProduct = product;
-
         openProduct(product);
-
     });
-
 });
 
-
-// 6. PRODUCT DETAILS
+// PRODUCT DETAILS
 
 function openProduct(product) {
-
     document.getElementById("detailImage").src = product.image;
-
     document.getElementById("detailName").textContent = product.name;
-
     document.getElementById("detailPrice").textContent = money(product.price);
-
-    document.getElementById("detailDescription").textContent =
-        product.description;
+    document.getElementById("detailDescription").textContent = product.description;
 
     selectedSize = null;
 
@@ -137,84 +119,58 @@ function openProduct(product) {
     });
 
     modal.classList.add("active");
-
 }
 
-
-// 7. CLOSE PRODUCT
+// CLOSE PRODUCT
 
 document.getElementById("closeModal").addEventListener("click", () => {
-
     modal.classList.remove("active");
-
 });
 
 modal.addEventListener("click", event => {
-
     if (event.target === modal) {
         modal.classList.remove("active");
     }
-
 });
 
-
-// 8. SELECT SIZE
+// SELECT SIZE
 
 document.querySelectorAll("#sizes button").forEach(button => {
-
     button.addEventListener("click", () => {
-
         document.querySelectorAll("#sizes button").forEach(size => {
             size.classList.remove("selected");
         });
 
         button.classList.add("selected");
-
         selectedSize = button.textContent.trim();
-
     });
-
 });
 
-
-// 9. ADD TO CART BUTTON
+// ADD TO CART BUTTON
 
 document.getElementById("orderButton").addEventListener("click", () => {
-
     if (!currentProduct) return;
 
     if (!selectedSize) {
-
         alert("Гутлын размер сонгоно уу!");
-
         return;
-
     }
 
     addToCart(currentProduct, selectedSize);
-
     modal.classList.remove("active");
-
     showToast("САГСАНД НЭМЭГДЛЭЭ ✓");
-
 });
 
-
-// 10. ADD TO CART FUNCTION
+// ADD TO CART
 
 function addToCart(product, size) {
-
     const existing = cart.find(item =>
-        item.id === product.id &&
-        item.size === size
+        item.id === product.id && item.size === size
     );
 
     if (existing) {
-
         existing.quantity++;
-
     } else {
-
         cart.push({
             id: product.id,
             name: product.name,
@@ -223,45 +179,33 @@ function addToCart(product, size) {
             size: size,
             quantity: 1
         });
-
     }
 
     saveCart();
-
     renderCart();
-
 }
 
-
-// 11. SAVE CART
+// SAVE CART
 
 function saveCart() {
-
     localStorage.setItem("ihburdCart", JSON.stringify(cart));
-
 }
 
-
-// 12. RENDER CART
+// RENDER CART
 
 function renderCart() {
-
     const container = document.getElementById("cartItems");
 
     container.innerHTML = "";
 
     let total = 0;
-
     let count = 0;
 
     cart.forEach((item, index) => {
-
         total += item.price * item.quantity;
-
         count += item.quantity;
 
         const div = document.createElement("div");
-
         div.className = "cart-item";
 
         const img = document.createElement("img");
@@ -287,160 +231,214 @@ function renderCart() {
         remove.textContent = "УСТГАХ";
 
         remove.addEventListener("click", () => {
-
             cart.splice(index, 1);
-
             saveCart();
-
             renderCart();
-
         });
 
         info.append(name, size, quantity, price, remove);
-
         div.append(img, info);
-
         container.appendChild(div);
-
     });
 
     document.getElementById("cartCount").textContent = count;
-
     document.getElementById("totalPrice").textContent = money(total);
-
 }
 
-
-// 13. OPEN CART
+// OPEN CART
 
 document.getElementById("cartOpen").addEventListener("click", () => {
-
     cartOverlay.classList.add("active");
-
 });
 
-
-// 14. CLOSE CART
+// CLOSE CART
 
 document.getElementById("closeCart").addEventListener("click", () => {
-
     cartOverlay.classList.remove("active");
-
 });
 
 cartOverlay.addEventListener("click", event => {
-
     if (event.target === cartOverlay) {
-
         cartOverlay.classList.remove("active");
-
     }
-
 });
 
-
-// 15. TOAST NOTIFICATION
+// TOAST
 
 function showToast(message) {
-
     const toast = document.getElementById("toast");
 
     toast.textContent = message;
-
     toast.classList.add("active");
 
     setTimeout(() => {
-
         toast.classList.remove("active");
-
     }, 2200);
-
 }
 
-
-// 16. FACEBOOK MESSENGER ORDER
+// FACEBOOK ORDER
 
 function sendOrder() {
-
     if (cart.length === 0) {
-
         alert("Таны сагс хоосон байна!");
-
         return;
-
     }
 
     let message = "Сайн байна уу? Их Бүрдээс дараах гутлуудыг захиалах гэсэн юм:\n\n";
 
     cart.forEach(item => {
-
         message +=
             item.name + "\n" +
             "Размер: " + item.size + "\n" +
             "Тоо: " + item.quantity + "\n" +
             "Үнэ: " + money(item.price * item.quantity) + "\n\n";
-
     });
 
     const total = cart.reduce((sum, item) => {
-
         return sum + item.price * item.quantity;
-
     }, 0);
 
     message += "Нийт үнэ: " + money(total);
 
-    // Захиалгын мэдээллийг хуулна
     if (navigator.clipboard && navigator.clipboard.writeText) {
-
         navigator.clipboard.writeText(message).then(() => {
-
             alert("Захиалгын мэдээлэл хууллаа. Messenger дээр paste хийгээд илгээнэ үү!");
-
         }).catch(() => {
-
             alert(message);
-
         });
-
     } else {
-
         alert(message);
-
     }
 
-    // Facebook Messenger нээх
-    window.open(
-        "https://m.me/ihburd",
-        "_blank"
-    );
-
+    window.open("https://m.me/ihburd", "_blank");
 }
-
-
-// 17. CHECKOUT BUTTON
 
 document.getElementById("cartOrder").addEventListener("click", sendOrder);
 
-
-// 18. NEWSLETTER
+// NEWSLETTER
 
 document.getElementById("newsletter").addEventListener("submit", event => {
-
     event.preventDefault();
-
     alert("Баярлалаа! Бүртгэл амжилттай.");
-
     event.target.reset();
-
 });
 
+// =====================================
+// DYNAMIC BACKGROUND EFFECT
+// DESKTOP: MOUSE HOVER
+// MOBILE: SCROLL
+// =====================================
 
-// 19. INITIALIZE
+const backgroundLayer = document.querySelector(".background");
+const shoeProducts = document.querySelectorAll(".floating-product");
+
+const defaultBackground = `
+    radial-gradient(ellipse at 80% 80%, #dfd2bb 0%, transparent 45%),
+    radial-gradient(ellipse at 5% 90%, #312319 0%, transparent 50%),
+    linear-gradient(160deg, #cbb79a, #a18769 45%, #433324)
+`;
+
+function changeBackground(color) {
+    if (!backgroundLayer) return;
+
+    backgroundLayer.style.background = `
+        radial-gradient(
+            ellipse at 50% 45%,
+            ${color} 0%,
+            transparent 70%
+        ),
+        linear-gradient(
+            145deg,
+            ${color},
+            #eee5d8
+        )
+    `;
+}
+
+// DESKTOP HOVER
+
+function enableDesktopEffect() {
+    shoeProducts.forEach(shoe => {
+        shoe.addEventListener("mouseenter", () => {
+            if (shoe.dataset.bg) {
+                changeBackground(shoe.dataset.bg);
+            }
+        });
+
+        shoe.addEventListener("mouseleave", () => {
+            backgroundLayer.style.background = defaultBackground;
+        });
+    });
+}
+
+// MOBILE SCROLL
+
+let mobileObserver = null;
+
+function enableMobileEffect() {
+    if (mobileObserver) {
+        mobileObserver.disconnect();
+    }
+
+    mobileObserver = new IntersectionObserver(entries => {
+        let closestShoe = null;
+        let highestVisibility = 0;
+
+        entries.forEach(entry => {
+            if (
+                entry.isIntersecting &&
+                entry.intersectionRatio > highestVisibility
+            ) {
+                highestVisibility = entry.intersectionRatio;
+                closestShoe = entry.target;
+            }
+        });
+
+        if (closestShoe && closestShoe.dataset.bg) {
+            changeBackground(closestShoe.dataset.bg);
+        }
+    }, {
+        root: null,
+        threshold: [0.2, 0.4, 0.6, 0.8]
+    });
+
+    shoeProducts.forEach(shoe => {
+        mobileObserver.observe(shoe);
+    });
+}
+
+// DEVICE CHECK
+
+const deviceQuery = window.matchMedia("(max-width: 700px)");
+let desktopListenersAttached = false;
+
+function setupBackgroundEffect() {
+    if (deviceQuery.matches) {
+        if (mobileObserver) {
+            mobileObserver.disconnect();
+        }
+        enableMobileEffect();
+    } else {
+        if (mobileObserver) {
+            mobileObserver.disconnect();
+            mobileObserver = null;
+        }
+
+        if (!desktopListenersAttached) {
+            enableDesktopEffect();
+            desktopListenersAttached = true;
+        }
+    }
+}
+
+setupBackgroundEffect();
+
+deviceQuery.addEventListener("change", setupBackgroundEffect);
+
+// INITIALIZE
 
 renderCart();
 
 console.log("IH BURD WEBSITE READY ✓");
 console.log("8 products loaded ✓");
-console.log("Drag disabled ✓");
-console.log("Floating animation disabled ✓");
+console.log("Dynamic background enabled ✓");
