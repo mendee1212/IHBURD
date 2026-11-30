@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ИХ БҮРД — Гар хийцийн гутал</title>
+
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+    <div class="background"></div>
+    <div class="texture"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-left">
+
+            <a href="#" class="logo">
+                ИХ БҮРД
+            </a>
+
+            <button class="cart-button" id="cartOpen">
+                <span id="cartCount">0</span>
+                <span>♧</span>
+                <span>＋</span>
+            </button>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <p>ШИНЭ ЗАГВАРЫН МЭДЭЭ АВАХ</p>
+
+            <form id="newsletter">
+
+                <input
+                    type="email"
+                    placeholder="EMAIL ХАЯГ"
+                    required
+                >
+
+                <button>→</button>
+
+            </form>
+
+            <a href="https://www.facebook.com/ihburd/"
+               target="_blank"
+               class="facebook-link">
+
+                FACEBOOK ↗
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- FLOATING SHOES -->
+    <main class="scene">
+
+        <div class="floating-product"
+             style="--x:12%;--y:25%;--size:250px;--r:-12deg"
+             data-id="1">
+
+            <img src="images/boot1.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="floating-product"
+             style="--x:48%;--y:16%;--size:260px;--r:8deg"
+             data-id="2">
+
+            <img src="images/boot2.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="floating-product"
+             style="--x:82%;--y:26%;--size:260px;--r:-8deg"
+             data-id="3">
+
+            <img src="images/boot3.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="floating-product"
+             style="--x:32%;--y:55%;--size:280px;--r:8deg"
+             data-id="4">
+
+            <img src="images/boot4.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="floating-product"
+             style="--x:73%;--y:62%;--size:270px;--r:-10deg"
+             data-id="5">
+
+            <img src="images/boot5.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="floating-product"
+             style="--x:50%;--y:90%;--size:260px;--r:5deg"
+             data-id="6">
+
+            <img src="images/boot6.png" alt="Их Бүрд гутал">
+
+        </div>
+
+
+        <div class="bottom-label">
+
+            <span>ИХ БҮРД®</span>
+
+            <span>ГАР ХИЙЦИЙН ГУТАЛ</span>
+
+            <span>2026 COLLECTION</span>
+
+        </div>
+
+    </main>
+
+    <div class="floating-product"
+     style="--x:18%;--y:78%;--size:250px;--r:-8deg"
+     data-id="7">
+
+    <img src="images/boot7.png" alt="Их Бүрд гутал">
+
+</div>
+
+
+<div class="floating-product"
+     style="--x:88%;--y:82%;--size:260px;--r:8deg"
+     data-id="8">
+
+    <img src="images/boot8.png" alt="Их Бүрд гутал">
+
+</div>
+
+
+    <!-- PRODUCT DETAILS -->
+    <div class="product-modal" id="productModal">
+
+        <div class="product-card">
+
+            <button class="close" id="closeModal">×</button>
+
+            <div class="product-photo">
+
+                <img id="detailImage" src="" alt="">
+
+            </div>
+
+
+            <div class="product-details">
+
+                <span class="small-label">
+                    ИХ БҮРД — ГАР ХИЙЦ
+                </span>
+
+                <h1 id="detailName"></h1>
+
+                <h2 id="detailPrice"></h2>
+
+                <p id="detailDescription"></p>
+
+
+                <label>ХӨЛИЙН ХЭМЖЭЭ</label>
+
+                <div class="sizes" id="sizes">
+
+                    <button>38</button>
+                    <button>39</button>
+                    <button>40</button>
+                    <button>41</button>
+                    <button>42</button>
+                    <button>43</button>
+                    <button>44</button>
+                    <button>45</button>
+
+                </div>
+
+
+                <button class="order-button" id="orderButton">
+                    FACEBOOK-ЭЭР ЗАХИАЛАХ ↗
+                </button>
+
+
+                <div class="detail-extra">
+
+                    <p>✦ Гар хийц</p>
+                    <p>✦ Чанартай материал</p>
+                    <p>✦ Хэмжээнд тохируулан захиалах боломж</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CART -->
+    <div class="cart-overlay" id="cartOverlay">
+
+        <div class="cart">
+
+            <div class="cart-header">
+
+                <h2>САГС</h2>
+
+                <button id="closeCart">×</button>
+
+            </div>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-footer">
+
+                <div class="total">
+
+                    <span>НИЙТ</span>
+
+                    <span id="totalPrice">0 ₮</span>
+
+                </div>
+
+                <button id="cartOrder">
+                    ЗАХИАЛАХ ↗
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="toast" id="toast">
+        САГСАНД НЭМЭГДЛЭЭ
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
